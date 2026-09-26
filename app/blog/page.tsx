@@ -16,7 +16,7 @@ export default function BlogPage() {
     <>
       {/* Header */}
       <section className="border-b border-border px-[clamp(18px,4vw,40px)] pt-[clamp(40px,6vw,80px)] pb-[clamp(30px,4vw,48px)]">
-        <div className="font-mono text-[11.5px] tracking-[0.14em] uppercase text-accent mb-4">IDX.06 — Journal</div>
+        <div className="font-mono text-[11.5px] tracking-[0.14em] uppercase text-accent mb-4">IDX.06 / Journal</div>
         <h1 className="text-[clamp(34px,5.4vw,66px)] font-extrabold tracking-[-0.035em] m-0 leading-[0.98] max-w-[16ch]">Notes on automation &amp; AI.</h1>
         <p className="max-w-[56ch] text-[clamp(15px,1.3vw,18px)] leading-[1.6] text-muted mt-[22px]">
           Insights, tutorials, and architectural notes on workflow automation, AI integration, and software engineering.

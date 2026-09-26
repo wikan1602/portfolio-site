@@ -28,23 +28,23 @@ function Footer() {
           </p>
         </div>
         <div className="flex gap-[clamp(32px,6vw,80px)]">
-          <div className="flex flex-col gap-3">
-            <div className="font-mono text-[10.5px] tracking-[0.1em] uppercase text-subtle">Navigate</div>
-            <Link href="/portfolio" className="text-[13.5px] text-muted hover:text-fg transition-colors">Work</Link>
-            <Link href="/services" className="text-[13.5px] text-muted hover:text-fg transition-colors">Services</Link>
-            <Link href="/about" className="text-[13.5px] text-muted hover:text-fg transition-colors">About</Link>
-            <Link href="/blog" className="text-[13.5px] text-muted hover:text-fg transition-colors">Blog</Link>
-            <Link href="/contact" className="text-[13.5px] text-muted hover:text-fg transition-colors">Contact</Link>
+          <div className="flex flex-col">
+            <div className="font-mono text-[10.5px] tracking-[0.1em] uppercase text-subtle mb-1">Navigate</div>
+            <Link href="/portfolio" className="flex items-center min-h-11 text-[13.5px] text-muted hover:text-fg transition-colors">Work</Link>
+            <Link href="/services" className="flex items-center min-h-11 text-[13.5px] text-muted hover:text-fg transition-colors">Services</Link>
+            <Link href="/about" className="flex items-center min-h-11 text-[13.5px] text-muted hover:text-fg transition-colors">About</Link>
+            <Link href="/blog" className="flex items-center min-h-11 text-[13.5px] text-muted hover:text-fg transition-colors">Blog</Link>
+            <Link href="/contact" className="flex items-center min-h-11 text-[13.5px] text-muted hover:text-fg transition-colors">Contact</Link>
           </div>
-          <div className="flex flex-col gap-3">
-            <div className="font-mono text-[10.5px] tracking-[0.1em] uppercase text-subtle">Connect</div>
-            <a href="https://github.com/wikan1602" target="_blank" rel="noopener noreferrer" className="text-[13.5px] text-muted hover:text-fg transition-colors">GitHub ↗</a>
-            <a href="https://linkedin.com/in/wikan-priambudi" target="_blank" rel="noopener noreferrer" className="text-[13.5px] text-muted hover:text-fg transition-colors">LinkedIn ↗</a>
+          <div className="flex flex-col">
+            <div className="font-mono text-[10.5px] tracking-[0.1em] uppercase text-subtle mb-1">Connect</div>
+            <a href="https://github.com/wikan1602" target="_blank" rel="noopener noreferrer" className="flex items-center min-h-11 text-[13.5px] text-muted hover:text-fg transition-colors">GitHub ↗</a>
+            <a href="https://linkedin.com/in/wikan-priambudi" target="_blank" rel="noopener noreferrer" className="flex items-center min-h-11 text-[13.5px] text-muted hover:text-fg transition-colors">LinkedIn ↗</a>
           </div>
         </div>
       </div>
       <div className="border-t border-border px-[clamp(18px,4vw,40px)] py-4 flex flex-wrap gap-3 justify-between font-mono text-[11px] text-subtle">
-        <span>© {year} wikan-ai.my.id — All rights reserved.</span>
+        <span>© {year} wikan-ai.my.id. All rights reserved.</span>
         <span>Bandung, Indonesia</span>
       </div>
     </footer>

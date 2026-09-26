@@ -13,7 +13,7 @@ export default function Home() {
       {/* HERO */}
       <section className="border-b border-border px-[clamp(18px,4vw,40px)] pt-[clamp(40px,7vw,88px)] pb-[clamp(44px,6vw,72px)]">
         <div className="wp-rise flex flex-wrap items-center gap-3.5 font-mono text-[11.5px] tracking-[0.14em] uppercase text-subtle mb-[clamp(28px,4vw,44px)]">
-          <span>IDX.00 — AI &amp; Automation Engineer</span>
+          <span>IDX.00 / AI &amp; Automation Engineer</span>
           <span className="inline-flex items-center gap-[7px] text-muted">
             <span className="w-[7px] h-[7px] rounded-full bg-live wp-pulse" />
             Available for work
@@ -26,7 +26,7 @@ export default function Home() {
 
         <div className="flex flex-wrap gap-[clamp(28px,5vw,72px)] mt-[clamp(28px,4vw,44px)] items-start">
           <p className="wp-rise max-w-[52ch] text-[clamp(16px,1.35vw,19px)] leading-[1.6] text-muted m-0" style={{ animationDelay: "0.16s" }}>
-            I help teams replace manual, error-prone workflows with private, self-hosted systems — data pipelines built on{" "}
+            I help teams replace manual, error-prone workflows with private, self-hosted systems: data pipelines built on{" "}
             <span className="text-fg font-semibold">n8n</span>, and secure{" "}
             <span className="text-fg font-semibold">Local-LLM</span> integration that keeps sensitive data in-house.
           </p>

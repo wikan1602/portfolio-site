@@ -12,10 +12,10 @@
   --border-strong: #C6C0B1;
   --fg: #17150F;
   --fg-muted: #55524A;
-  --fg-subtle: #807C71;
+  --fg-subtle: #726E64; /* 4.6:1 on --bg: AA for the small mono labels */
   --accent: #C43C10;
   --accent-ink: #FBFAF5;
-  --live: #1F8A4C;
+  --live: #1B7A43; /* 4.9:1 on --bg */
 }
 
 .dark {
@@ -26,7 +26,7 @@
   --border-strong: #3A3A3D;
   --fg: #F4F1EA;
   --fg-muted: #A7A49B;
-  --fg-subtle: #74716A;
+  --fg-subtle: #85827A; /* 4.8:1 on --surface */
   --accent: #F0531C;
   --accent-ink: #0C0C0D;
   --live: #4BC47E;

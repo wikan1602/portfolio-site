@@ -18,7 +18,7 @@ const caseStudies: Record<string, CaseStudy> = {
   "hospital-data-warehouse-cdc": {
     title: "Hospital Data Warehouse & CDC-Driven BI Pipeline",
     category: "Data Engineering & Business Intelligence",
-    context: "Enterprise Data Platform Project — in active development, pre-go-live",
+    context: "Enterprise Data Platform Project: in active development, pre-go-live",
     tags: ["Data Warehouse", "ETL Pipeline", "CDC", "Star / Snowflake Schema", "BI"],
     problem:
       "A healthcare provider ran on multiple disconnected operational systems, with no single source of truth for analytics. Reporting was slow and inconsistent, and pulling numbers across systems meant manual, error-prone work. They needed a centralized, analytics-ready data platform that stays continuously up to date without hammering the production systems with heavy batch reloads.",
@@ -33,7 +33,7 @@ const caseStudies: Record<string, CaseStudy> = {
       },
       {
         label: "Change Data Capture (CDC)",
-        text: "Implemented CDC so the warehouse stays continuously synchronized with the operational systems in near-real-time — replacing heavy periodic batch loads and keeping analytics fresh.",
+        text: "Implemented CDC so the warehouse stays continuously synchronized with the operational systems in near-real-time, replacing heavy periodic batch loads and keeping analytics fresh.",
       },
       {
         label: "Standalone AI Layer (Next Phase)",
@@ -45,7 +45,7 @@ const caseStudies: Record<string, CaseStudy> = {
       "Consolidated fragmented hospital systems into a single, analytics-ready source of truth.",
       "Dimensional (star/snowflake) modeling makes BI reporting fast and consistent instead of manual.",
       "CDC keeps the warehouse in near-real-time sync with operational systems, without heavy batch reloads.",
-      "Status: engineered and running in pre-production — preparing for go-live.",
+      "Status: engineered and running in pre-production, preparing for go-live.",
     ],
   },
   "cloud-api-to-local-inference": {
@@ -71,7 +71,7 @@ const caseStudies: Record<string, CaseStudy> = {
     ],
     stack: ["Qwen", "Ollama", "vLLM", "HPE PCAI", "Python", "Quantization"],
     results: [
-      "Slashed response latency from 3.6s to 1.1s — a 69% performance lift.",
+      "Slashed response latency from 3.6s to 1.1s, a 69% performance lift.",
       "Achieved 100% compliance with data-privacy regulations by keeping all inference on-premise.",
       "Eliminated recurring per-token API costs, converting a variable expense into fixed infrastructure.",
     ],
@@ -107,10 +107,10 @@ const caseStudies: Record<string, CaseStudy> = {
   "pah-detection-bi-lstm": {
     title: "Pulmonary Arterial Hypertension Detection from PPG Signals",
     category: "Biosignal & Deep Learning",
-    context: "🏆 Winner (1st Place) — West Java Health Tech Innovation Competition 2025",
+    context: "🏆 Winner (1st Place), West Java Health Tech Innovation Competition 2025",
     tags: ["Python", "TensorFlow", "Keras", "Bi-LSTM", "Wavelet Transform"],
     problem:
-      "Cardiovascular diseases are a leading cause of mortality worldwide. Early detection of Pulmonary Arterial Hypertension (PAH) — a severe condition — is critical, as it can improve the 3-to-5-year patient survival rate to over 80–90%. The goal was to build an accessible, non-invasive screening tool using common, low-cost PPG sensors.",
+      "Cardiovascular diseases are a leading cause of mortality worldwide. Early detection of Pulmonary Arterial Hypertension (PAH), a severe condition, is critical, as it can improve the 3-to-5-year patient survival rate to over 80–90%. The goal was to build an accessible, non-invasive screening tool using common, low-cost PPG sensors.",
     contributions: [
       {
         label: "ML Division Lead",
@@ -142,7 +142,7 @@ const caseStudies: Record<string, CaseStudy> = {
     contributions: [
       {
         label: "Comparative Study",
-        text: "Trained and validated four models — Logistic Regression, SVM, Random Forest, and XGBoost — on a dataset of 69 Indonesian subjects (21 diagnosed with diabetes).",
+        text: "Trained and validated four models (Logistic Regression, SVM, Random Forest, and XGBoost) on a dataset of 69 Indonesian subjects (21 diagnosed with diabetes).",
       },
       {
         label: "Robust Validation",
@@ -193,7 +193,7 @@ export default async function CaseStudyPage({
     <>
       {/* Header */}
       <section className="border-b border-border px-[clamp(18px,4vw,40px)] pt-[clamp(36px,5vw,64px)] pb-[clamp(28px,3vw,44px)]">
-        <a href="/portfolio" className="font-mono text-[12px] text-accent hover:opacity-80 transition-opacity inline-flex items-center gap-1.5 mb-6">
+        <a href="/portfolio" className="font-mono text-[12px] text-accent hover:opacity-80 transition-opacity inline-flex items-center gap-1.5 min-h-11 mb-3">
           ← Back to work
         </a>
         <div className="font-mono text-[11px] tracking-[0.1em] uppercase text-accent mb-3">{study.category}</div>

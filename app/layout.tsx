@@ -28,10 +28,10 @@ const serif = Newsreader({
 export const metadata: Metadata = {
   metadataBase: new URL("https://wikan-ai.my.id"),
   title: "Wikan | Automation & AI Engineer",
-  description: "Automation & applied AI, engineered like infrastructure — private, low-latency, production-grade.",
+  description: "Automation & applied AI, engineered like infrastructure: private, low-latency, production-grade.",
   openGraph: {
     title: "Wikan | Automation & AI Engineer",
-    description: "Automation & applied AI, engineered like infrastructure — private, low-latency, production-grade.",
+    description: "Automation & applied AI, engineered like infrastructure: private, low-latency, production-grade.",
     url: "https://wikan-ai.my.id",
     siteName: "Wikan Portfolio",
     images: [
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Wikan | Automation & AI Engineer",
-    description: "Automation & applied AI, engineered like infrastructure — private, low-latency, production-grade.",
+    description: "Automation & applied AI, engineered like infrastructure: private, low-latency, production-grade.",
     images: ["/og-image.png"],
   },
 };

@@ -35,7 +35,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-60 bg-bg/85 backdrop-blur-md border-b border-border">
       <div className="flex items-center justify-between h-16 px-[clamp(18px,4vw,40px)]">
         {/* Logo */}
-        <Link href="/" className="flex items-baseline gap-[9px] text-fg">
+        <Link href="/" className="flex items-baseline gap-[9px] py-3 text-fg">
           <span className="font-mono font-bold text-[15px] tracking-[-0.02em]">wikan</span>
           <span className="font-mono font-medium text-[15px] text-accent">/ai</span>
         </Link>
@@ -55,11 +55,11 @@ export default function Navbar() {
 
         {/* Mobile controls */}
         <div className="flex md:hidden items-center gap-2">
-          <ThemeToggle className="w-[34px] h-[34px] text-[15px]" />
+          <ThemeToggle className="w-11 h-11 text-[15px]" />
           <button
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Menu"
-            className="w-[34px] h-[34px] border border-border rounded-[2px] flex items-center justify-center text-fg font-mono text-base"
+            className="w-11 h-11 border border-border rounded-[2px] flex items-center justify-center text-fg font-mono text-base"
           >
             {isOpen ? "✕" : "≡"}
           </button>
