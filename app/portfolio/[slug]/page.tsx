@@ -15,6 +15,79 @@ type CaseStudy = {
 
 // Full technical write-ups for the projects that don't live on GitHub.
 const caseStudies: Record<string, CaseStudy> = {
+  "healthcare-device-cloud-backend": {
+    title: "Secure Cloud Backend & Dashboard for a Networked Healthcare Device",
+    category: "Backend & Security",
+    context: "Production system, designed and built solo",
+    tags: ["Go", "PostgreSQL", "Row-Level Security", "React", "TypeScript", "Docker"],
+    problem:
+      "A healthcare device used in clinics produces examination results that need to be collected centrally, monitored by administrators and distributors who should each see different data, and delivered to patients as readable summaries. The data includes patient identity, so access control and encryption had to be part of the design from the first table, not added later.",
+    contributions: [
+      {
+        label: "API & Ingestion",
+        text: "Built a Go REST API on the standard library router. Devices authenticate with hashed tokens and send results over HTTPS. Ingestion is idempotent: a resent result is recognized from the device and local result ID and is not stored twice, while a different payload under the same ID is rejected. Each result is written in a single database transaction.",
+      },
+      {
+        label: "Data Layer & Access Control",
+        text: "Modeled the schema in PostgreSQL 16 with versioned SQL migrations. Row-level security gives administrators full visibility, gives distributors read-only access to their own organization without patient data, and limits each device to its own rows. An append-only audit log is protected by a database trigger.",
+      },
+      {
+        label: "Security",
+        text: "Required TOTP multi-factor authentication, Argon2id password hashing, account lockout, and login rate limiting. Patient identity fields and stored report files are encrypted with AES-256-GCM before they are written. Session cookies are HttpOnly, Secure, and SameSite Strict.",
+      },
+      {
+        label: "Asynchronous Notifications",
+        text: "Built a Postgres-backed queue with a separate worker that retries temporary failures and marks permanent ones. Result category and urgency are computed by plain code. The LLM only phrases the explanation, urgent results skip it entirely, and the patient name is added after generation so it is never sent to the model.",
+      },
+      {
+        label: "Dashboard & Deployment",
+        text: "Built the monitoring dashboard in React and TypeScript. The system runs as Docker Compose services behind Caddy with automatic HTTPS, and also serves device update downloads with resumable transfers.",
+      },
+    ],
+    stack: ["Go", "PostgreSQL 16", "Row-Level Security", "React", "TypeScript", "Vite", "Docker Compose", "Caddy", "LLM integration"],
+    results: [
+      "Running in production use.",
+      "Resent device data cannot create duplicate records.",
+      "Distributor accounts are blocked from patient data by database policy, not only by application code.",
+      "LLM output is limited to wording, with urgency and safety decisions kept in deterministic code.",
+    ],
+  },
+  "device-desktop-app-and-firmware": {
+    title: "Windows Desktop Application & Embedded Firmware for a Healthcare Device",
+    category: "Desktop & Embedded Systems",
+    context: "Ongoing product, I maintain and extend both codebases",
+    tags: ["C#", ".NET 10", "Windows Forms", "SQLite", "C++", "ESP32", "FreeRTOS"],
+    problem:
+      "The device is operated from a Windows PC. Operators need a guided workflow that talks to the hardware, collects the signals, rejects bad measurements, and produces a report. The hardware side needs reliable acquisition and actuator control, and both sides need update paths that work in the field.",
+    contributions: [
+      {
+        label: "Desktop Application",
+        text: "Maintain and extend a C# / .NET 10 Windows Forms application that walks the operator through each measurement stage. Each stage sends a command to the device over serial, collects the signal, closes the port, computes the result, and decides whether to continue, repeat, or stop.",
+      },
+      {
+        label: "Signal Processing",
+        text: "Work on the calculation pipeline, which runs R from .NET. It includes validity checks for loose or leaking cuffs, noise counting, and operator-adjustable segment boundaries.",
+      },
+      {
+        label: "Local Data, Reports & Sync",
+        text: "Results are stored in SQLite through Entity Framework Core, with raw signal files kept alongside. PDF reports are generated from templates, and a retrying outbox syncs results to the cloud backend.",
+      },
+      {
+        label: "Installer & Updates",
+        text: "Work on the WiX-based MSI installer and the application update mechanism.",
+      },
+      {
+        label: "Embedded Firmware",
+        text: "Maintain and extend ESP32 firmware written in C++ with Arduino-ESP32, PlatformIO, and FreeRTOS. It reads a 24-bit SPI ADC (ADS1256) with timer and data-ready interrupts, drives pumps and valves through shift registers, and runs a command-driven state machine for the measurement sequences. Firmware can be updated over WiFi or serial.",
+      },
+    ],
+    stack: ["C#", ".NET 10", "Windows Forms", "Entity Framework Core", "SQLite", "R.NET", "WiX", "C++", "ESP32", "FreeRTOS", "PlatformIO", "SPI"],
+    results: [
+      "Covers the full device side: serial protocol, signal processing, local storage, reports, installer, and firmware.",
+      "Bad measurements are detected and repeated instead of silently producing a report.",
+      "Results reach the cloud backend even when the connection drops, through the retrying outbox.",
+    ],
+  },
   "hospital-data-warehouse-cdc": {
     title: "Hospital Data Warehouse & CDC-Driven BI Pipeline",
     category: "Data Engineering & Business Intelligence",

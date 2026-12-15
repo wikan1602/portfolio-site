@@ -19,10 +19,12 @@ const STACK = [
     title: "Core Backend & Data",
     accent: false,
     items: [
+      "Go REST APIs & PostgreSQL (row-level security)",
       "C# / .NET Core / ASP.NET Web Forms",
       "SQL Server & database migration",
       "Next.js / TypeScript (Frontend)",
       "Docker containers & Linux VPS",
+      "Embedded C++ (ESP32 / FreeRTOS)",
     ],
   },
 ];

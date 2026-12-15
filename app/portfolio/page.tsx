@@ -4,7 +4,7 @@ import { useState } from "react";
 
 type Project = {
   idx: string;
-  group: "ai" | "data" | "ml" | "cv";
+  group: "sys" | "ai" | "data" | "ml" | "cv";
   title: string;
   description: string;
   category: string;
@@ -16,6 +16,26 @@ type Project = {
 const projects: Project[] = [
   {
     idx: "01",
+    group: "sys",
+    title: "Secure Cloud Backend & Dashboard for a Networked Healthcare Device",
+    description: "Designed and built the cloud backend for a networked healthcare device: a Go REST API on PostgreSQL with row-level security, encrypted patient identity data, MFA, role-based access, and an asynchronous notification pipeline with deterministic safety rules around LLM-written summaries.",
+    category: "Backend & Security",
+    tags: ["Go", "PostgreSQL", "React", "TypeScript", "Docker"],
+    impact: "Running in production use. Devices can safely resend results without creating duplicates, and distributor accounts cannot read patient data.",
+    link: "/portfolio/healthcare-device-cloud-backend",
+  },
+  {
+    idx: "02",
+    group: "sys",
+    title: "Windows Desktop Application & Embedded Firmware for a Healthcare Device",
+    description: "Maintaining and extending the C#/.NET desktop application that guides operators through device measurements, processes the signals, stores results locally, and syncs them to the cloud, together with the ESP32 firmware that drives the hardware.",
+    category: "Desktop & Embedded Systems",
+    tags: ["C#", ".NET 10", "SQLite", "C++", "ESP32", "FreeRTOS"],
+    impact: "End-to-end ownership of the device side: serial protocol, signal processing, local database, PDF reports, installer, and firmware update paths.",
+    link: "/portfolio/device-desktop-app-and-firmware",
+  },
+  {
+    idx: "03",
     group: "data",
     title: "Hospital Data Warehouse & CDC-Driven BI Pipeline",
     description: "Designed and built a centralized data warehouse and BI pipeline for a healthcare provider, consolidating fragmented operational systems into a single source of truth and keeping it continuously synchronized via Change Data Capture (CDC).",
@@ -25,7 +45,7 @@ const projects: Project[] = [
     link: "/portfolio/hospital-data-warehouse-cdc",
   },
   {
-    idx: "02",
+    idx: "04",
     group: "ai",
     title: "Autonomous Finance Analyst Agent",
     description: "An agentic system that autonomously composes and delivers daily financial briefings: fetching stock quotes and news for a watchlist, analyzing them, and sending to Telegram on a schedule with no human in the loop.",
@@ -35,7 +55,7 @@ const projects: Project[] = [
     link: "https://github.com/wikan1602/autonomous-finance-analyst",
   },
   {
-    idx: "03",
+    idx: "05",
     group: "ai",
     title: "Enterprise Multi-Format Document Intelligence & RAG Pipeline",
     description: "A production-grade document processing and insight extraction engine featuring custom multi-format parsing, context-aware semantic chunking, vector search, and cross-encoder reranking.",
@@ -45,7 +65,7 @@ const projects: Project[] = [
     link: "https://github.com/wikan1602/document-intelligence-system",
   },
   {
-    idx: "04",
+    idx: "06",
     group: "ai",
     title: "Cloud API to Local Inference Migration",
     description: "Eliminated reliance on external third-party APIs by deploying a localized open-source model (Qwen) on private cloud infrastructure to securely process medical records.",
@@ -55,7 +75,7 @@ const projects: Project[] = [
     link: "/portfolio/cloud-api-to-local-inference",
   },
   {
-    idx: "05",
+    idx: "07",
     group: "ai",
     title: "On-Premise RAG Architecture & Clinical Document Analysis",
     description: "A secure Retrieval-Augmented Generation pipeline for automated EMR summarization and billing analysis without exposing sensitive patient data to external networks.",
@@ -65,7 +85,7 @@ const projects: Project[] = [
     link: "/portfolio/on-premise-clinical-rag-system",
   },
   {
-    idx: "06",
+    idx: "08",
     group: "data",
     title: "Multimodal MLOps Pipeline for Clinical Risk Assessment",
     description: "A 10-container microservices topology using Apache Airflow chunked DAGs and MLflow to process multimodal clinical data and prevent out-of-memory failures.",
@@ -75,7 +95,7 @@ const projects: Project[] = [
     link: "https://github.com/wikan1602/clinical-mlops-pipeline",
   },
   {
-    idx: "07",
+    idx: "09",
     group: "data",
     title: "Production-Grade Price Intelligence & Anomaly Detection",
     description: "A multi-stage pricing recovery system that accurately reconstructs missing e-commerce data during scraping outages using cyclical temporal encodings and historical value ratios.",
@@ -85,7 +105,7 @@ const projects: Project[] = [
     link: "https://github.com/wikan1602/mrscraper-price-intelligence",
   },
   {
-    idx: "08",
+    idx: "10",
     group: "ml",
     title: "Pulmonary Arterial Hypertension Detection from PPG Signals",
     description: "Led an end-to-end signal processing and classification pipeline using Wavelet Scattering Transform and a Bidirectional LSTM for non-invasive PAH screening.",
@@ -95,7 +115,7 @@ const projects: Project[] = [
     link: "/portfolio/pah-detection-bi-lstm",
   },
   {
-    idx: "09",
+    idx: "11",
     group: "ai",
     title: "End-to-End RAG Chatbot for Academic Thesis QA",
     description: "An interactive, full-stack chatbot that uses natural-language queries to extract insights and methodologies from a multi-page biomedical thesis.",
@@ -105,7 +125,7 @@ const projects: Project[] = [
     link: "https://github.com/wikan1602/thesis-chatbot",
   },
   {
-    idx: "10",
+    idx: "12",
     group: "ml",
     title: "Type 2 Diabetes Prediction Using Vascular Stiffness Parameters",
     description: "A comparative machine-learning study using a Leave-One-Out Cross-Validation strategy to identify T2DM from non-invasive vascular and hemodynamic parameters.",
@@ -115,7 +135,7 @@ const projects: Project[] = [
     link: "/portfolio/diabetes-prediction-hemodynamic",
   },
   {
-    idx: "11",
+    idx: "13",
     group: "cv",
     title: "Brain Tumor MRI Classification via Optimized 3-Layer CNN",
     description: "A deep-learning CNN architecture to classify over 7,000 high-resolution brain MRI scans across varied clinical points of view.",
@@ -125,7 +145,7 @@ const projects: Project[] = [
     link: "https://github.com/wikan1602/brain-tumor-mri-classification",
   },
   {
-    idx: "12",
+    idx: "14",
     group: "cv",
     title: "Industrial Color Detection & Quality Control System",
     description: "An automated computer-vision pipeline for color segmentation and cap classification on an industrial manufacturing line.",
@@ -136,8 +156,9 @@ const projects: Project[] = [
   },
 ];
 
-const FILTERS: { key: "all" | "ai" | "data" | "ml" | "cv"; label: string }[] = [
+const FILTERS: { key: "all" | "sys" | "ai" | "data" | "ml" | "cv"; label: string }[] = [
   { key: "all", label: `All · ${projects.length}` },
+  { key: "sys", label: "Backend & Systems" },
   { key: "ai", label: "AI & LLM" },
   { key: "data", label: "Data & Pipelines" },
   { key: "ml", label: "ML & Research" },
@@ -145,7 +166,7 @@ const FILTERS: { key: "all" | "ai" | "data" | "ml" | "cv"; label: string }[] = [
 ];
 
 export default function PortfolioPage() {
-  const [filter, setFilter] = useState<"all" | "ai" | "data" | "ml" | "cv">("all");
+  const [filter, setFilter] = useState<"all" | "sys" | "ai" | "data" | "ml" | "cv">("all");
   const shown = projects.filter((p) => filter === "all" || p.group === filter);
 
   return (
