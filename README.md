@@ -36,6 +36,19 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) to view it in the browser. The page auto-updates as you edit files in `app/`.
 
+## Portfolio data (Neon + Drizzle)
+
+Portfolio projects and case studies live in a Neon Postgres database (table `projects`), not in the source code. The site re-reads the database at most every 5 minutes.
+
+One-time setup on a new machine:
+
+1. Create `.env.local` (git-ignored) with `PORTFOLIO_POSTGRES_URL=...` (copy it from the Vercel project's Environment Variables or the Neon dashboard). Never commit it.
+2. `npm install`
+3. `npm run db:push` creates the table from `lib/db/schema.ts`.
+4. `npm run db:seed` loads the initial projects from `scripts/seed-data.ts` (use `-- --dry-run` to preview).
+
+Day to day, run `npm run db:studio` and edit rows in the browser. A project with a filled `problem` gets a case study page at `/portfolio/<slug>`; otherwise its card links to `external_url`. Set `published` to false to hide a project and use `sort_order` to reorder.
+
 ## Project Structure
 
 ```
