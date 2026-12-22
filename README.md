@@ -47,7 +47,9 @@ One-time setup on a new machine:
 3. `npm run db:push` creates the table from `lib/db/schema.ts`.
 4. `npm run db:seed` loads the initial projects from `scripts/seed-data.ts` (use `-- --dry-run` to preview).
 
-Day to day, run `npm run db:studio` and edit rows in the browser. A project with a filled `problem` gets a case study page at `/portfolio/<slug>`; otherwise its card links to `external_url`. Set `published` to false to hide a project and use `sort_order` to reorder.
+`npm run db:add-projects` adds the newer projects and fills in missing dates (safe to re-run; use `-- --dry-run` first).
+
+Day to day, run `npm run db:studio` and edit rows in the browser. A project with a filled `problem` gets a case study page at `/portfolio/<slug>`; otherwise its card links to `external_url`. Set `published` to false to hide a project. Projects are shown newest first by `project_date` (month precision, e.g. 2026-07-01); rows without a date come last, then `sort_order` breaks ties.
 
 ## Project Structure
 

@@ -5,7 +5,7 @@ import { useState } from "react";
 export type GridProject = {
   slug: string;
   position: number;
-  group: "ai" | "data" | "ml" | "cv";
+  group: "ai" | "data" | "ml" | "cv" | "sw";
   title: string;
   description: string;
   category: string;
@@ -15,16 +15,17 @@ export type GridProject = {
   hasCaseStudy: boolean;
 };
 
-const FILTERS: { key: "all" | "ai" | "data" | "ml" | "cv"; label: string }[] = [
+const FILTERS: { key: "all" | "ai" | "data" | "ml" | "cv" | "sw"; label: string }[] = [
   { key: "all", label: "All" },
   { key: "ai", label: "AI & LLM" },
   { key: "data", label: "Data & Pipelines" },
   { key: "ml", label: "ML & Research" },
   { key: "cv", label: "Computer Vision" },
+  { key: "sw", label: "Software & Apps" },
 ];
 
 export default function PortfolioGrid({ projects }: { projects: GridProject[] }) {
-  const [filter, setFilter] = useState<"all" | "ai" | "data" | "ml" | "cv">("all");
+  const [filter, setFilter] = useState<"all" | "ai" | "data" | "ml" | "cv" | "sw">("all");
   const shown = projects.filter((p) => filter === "all" || p.group === filter);
 
   return (

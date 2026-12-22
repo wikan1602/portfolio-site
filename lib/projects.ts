@@ -1,4 +1,4 @@
-import { and, asc, eq, isNotNull } from "drizzle-orm";
+import { and, asc, eq, isNotNull, sql } from "drizzle-orm";
 import { db } from "./db";
 import { projects } from "./db/schema";
 
@@ -7,7 +7,7 @@ export async function getPublishedProjects() {
     .select()
     .from(projects)
     .where(eq(projects.published, true))
-    .orderBy(asc(projects.sortOrder), asc(projects.id));
+    .orderBy(sql`${projects.projectDate} desc nulls last`, asc(projects.sortOrder), asc(projects.id));
 }
 
 // Only projects that have a case study (problem filled in) get a detail page.

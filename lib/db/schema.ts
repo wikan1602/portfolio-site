@@ -1,5 +1,6 @@
 import {
   boolean,
+  date,
   integer,
   jsonb,
   pgEnum,
@@ -9,7 +10,7 @@ import {
   timestamp,
 } from "drizzle-orm/pg-core";
 
-export const projectGroup = pgEnum("project_group", ["ai", "data", "ml", "cv"]);
+export const projectGroup = pgEnum("project_group", ["ai", "data", "ml", "cv", "sw"]);
 
 export type Contribution = { label: string; text: string };
 
@@ -22,7 +23,10 @@ export const projects = pgTable("projects", {
   description: text("description").notNull(),
   impact: text("impact").notNull(),
   tags: text("tags").array().notNull().default([]),
-  // Lower number shows first. Card numbers (01, 02, ...) come from this order.
+  // When the project was done (month precision, e.g. 2026-07-01). Newest shows first;
+  // rows without a date come last.
+  projectDate: date("project_date", { mode: "string" }),
+  // Tie-breaker when dates are equal or missing: lower number shows first.
   sortOrder: integer("sort_order").notNull().default(0),
   // Set to false to hide a project without deleting it.
   published: boolean("published").notNull().default(true),
