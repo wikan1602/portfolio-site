@@ -1,97 +1,104 @@
 import Link from "next/link";
+import PageHeader from "@/components/PageHeader";
+import { getPublishedProjects } from "@/lib/projects";
+import { pageMeta } from "@/lib/site";
 
-const DISCIPLINES = [
+export const metadata = pageMeta(
+  "Services",
+  "Workflow automation, data pipelines and private AI built on your own servers, from first look to handover.",
+  "/services",
+);
+
+export const revalidate = 300;
+
+const OFFERS = [
   {
-    key: "A",
-    n: "Discipline 01",
-    title: "Automation & Scripting",
-    desc: "Building integrated data-pipeline ecosystems to eliminate repetitive, error-prone manual data entry.",
-    examples: [
-      "Automated invoice extraction from emails straight into internal databases.",
-      "Multi-platform data sync via custom REST API integration.",
-      "Workflow migration from Zapier to self-hosted architecture.",
+    title: "Automation and data pipelines",
+    lede: "For teams still copying data between systems by hand.",
+    jobs: [
+      "Read invoices from email and file them in your internal database",
+      "Keep several platforms in sync through their APIs",
+      "Move Zapier workflows to a setup you host yourself",
     ],
-    tags: ["n8n", "Python", "PostgreSQL", "Docker"],
+    tools: "n8n, Python, PostgreSQL, Docker",
+    proof: ["hospital-data-warehouse-cdc", "autonomous-finance-analyst"],
   },
   {
-    key: "B",
-    n: "Discipline 02",
-    title: "AI & LLM Integration",
-    desc: "Injecting advanced AI into internal systems with a strict focus on data-privacy security.",
-    examples: [
-      "RAG architectures for searching internal knowledge bases.",
-      "On-premise Local LLMs (e.g. Qwen) for sensitive records.",
-      "Intelligent agents & chatbots wired into management systems.",
+    title: "Private AI and language models",
+    lede: "For organizations whose data can't go to a public AI service.",
+    jobs: [
+      "Search your internal documents and get answers with RAG",
+      "Run language models such as Qwen on your own hardware for sensitive records",
+      "Connect chatbots and agents to your management system",
     ],
-    tags: ["LangChain", "Local LLM / Qwen", "RAG", "Ollama / vLLM"],
+    tools: "LangChain, Qwen, Ollama, vLLM",
+    proof: ["on-premise-clinical-rag-system", "cloud-api-to-local-inference"],
   },
 ];
 
 const PROCESS = [
-  { n: "01", title: "Discovery", desc: "Deep analysis of current workflow bottlenecks and your specific business requirements." },
-  { n: "02", title: "Build & Test", desc: "Iterative development engineered with low-latency and performance as top priorities." },
-  { n: "03", title: "Handover", desc: "Knowledge transfer, documentation, and production-ready deployment on your own servers." },
+  { title: "Find the bottleneck", text: "We walk through how the work happens today and agree on what the system has to do." },
+  { title: "Build and test", text: "I build in short rounds and test for speed along the way, so you can correct course early." },
+  { title: "Hand it over", text: "It goes live on your servers, with documentation and a walkthrough for your team." },
 ];
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const projects = await getPublishedProjects();
+
   return (
     <>
-      {/* Header */}
-      <section className="border-b border-border px-[clamp(18px,4vw,40px)] pt-[clamp(40px,6vw,80px)] pb-[clamp(30px,4vw,48px)]">
-        <div className="font-mono text-[11.5px] tracking-[0.14em] uppercase text-accent mb-4">IDX.02 / Services</div>
-        <h1 className="text-[clamp(34px,5.4vw,66px)] font-extrabold tracking-[-0.035em] m-0 leading-[0.98] max-w-[16ch]">Services &amp; technical solutions.</h1>
-        <p className="max-w-[56ch] text-[clamp(15px,1.3vw,18px)] leading-[1.6] text-muted mt-[22px]">
-          Bridging business infrastructure with modern automation and artificial intelligence, engineered for maximum operational efficiency, privacy, and low latency.
-        </p>
-      </section>
+      <PageHeader title="Services">
+        <p>Two kinds of work, often in the same project. Both end with a system that runs on your servers and that your team understands.</p>
+      </PageHeader>
 
-      {/* Disciplines */}
-      <section className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] border-b border-border">
-        {DISCIPLINES.map((d, i) => (
-          <div key={d.key} className={`px-[clamp(18px,4vw,40px)] py-[clamp(28px,3.4vw,44px)] ${i === 0 ? "border-r border-border" : "bg-surface"}`}>
-            <div className="flex items-center gap-3 mb-5">
-              <span className="font-mono text-[12px] text-accent">{d.key}/</span>
-              <span className="font-mono text-[11px] tracking-[0.1em] uppercase text-subtle">{d.n}</span>
+      {OFFERS.map((o, i) => (
+        <section key={o.title} className={`py-[clamp(48px,6vw,96px)] ${i % 2 === 0 ? "bg-surface" : ""}`}>
+          <div className="shell grid gap-x-16 gap-y-9 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <h2 className="text-[clamp(28px,3.4vw,48px)] font-bold leading-[1.05] tracking-[-0.035em]">{o.title}</h2>
+              <p className="mt-5 max-w-[40ch] text-lg leading-relaxed text-muted">{o.lede}</p>
             </div>
-            <h2 className="text-[clamp(23px,2.4vw,30px)] font-extrabold tracking-[-0.02em] m-0">{d.title}</h2>
-            <p className="text-sm text-muted leading-[1.6] mt-3.5 mb-6">{d.desc}</p>
-            <div className="font-mono text-[10.5px] tracking-[0.1em] uppercase text-subtle mb-3">Implementation examples</div>
-            <ul className="list-none p-0 mt-0 mb-6 flex flex-col gap-3">
-              {d.examples.map((e) => (
-                <li key={e} className="flex gap-[11px] text-[13.5px] text-fg leading-[1.5]">
-                  <span className="text-accent font-mono">→</span>{e}
-                </li>
-              ))}
-            </ul>
-            <div className="flex flex-wrap gap-2">
-              {d.tags.map((t) => (
-                <span key={t} className="font-mono text-[11px] text-muted border border-border-strong px-[9px] py-[5px] rounded-[2px]">{t}</span>
-              ))}
+            <div className="lg:col-span-7">
+              <ul className="border-b border-line">
+                {o.jobs.map((j) => (
+                  <li key={j} className="border-t border-line py-4 text-[clamp(18px,1.5vw,21px)] font-medium leading-snug">{j}</li>
+                ))}
+              </ul>
+              <dl className="mt-7 grid gap-6 leading-relaxed sm:grid-cols-2">
+                <div>
+                  <dt className="font-semibold">Usual tools</dt>
+                  <dd className="m-0 mt-1 text-muted">{o.tools}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold">Done before</dt>
+                  {projects
+                    .filter((p) => o.proof.includes(p.slug))
+                    .map((p) => (
+                      <dd key={p.slug} className="m-0 text-muted">
+                        {p.problem ? (
+                          <Link href={`/portfolio/${p.slug}`} className="link inline-block py-1.5">{p.title}</Link>
+                        ) : (
+                          <a href={p.externalUrl!} target="_blank" rel="noopener noreferrer" className="link inline-block py-1.5">{p.title}</a>
+                        )}
+                      </dd>
+                    ))}
+                </div>
+              </dl>
             </div>
           </div>
-        ))}
-      </section>
+        </section>
+      ))}
 
-      {/* Process */}
-      <section className="border-b border-border px-[clamp(18px,4vw,40px)] py-[clamp(36px,4vw,60px)]">
-        <div className="font-mono text-[11.5px] tracking-[0.14em] uppercase text-subtle mb-7">3 steps of collaboration</div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-px bg-border border border-border">
+      <section className="shell grid gap-x-16 gap-y-9 border-t border-line py-[clamp(56px,7vw,112px)] lg:grid-cols-12">
+        <h2 className="text-[clamp(28px,3.4vw,48px)] font-bold leading-[1.05] tracking-[-0.035em] lg:col-span-5">How a project runs</h2>
+        <ol className="flex flex-col gap-8 lg:col-span-7">
           {PROCESS.map((p) => (
-            <div key={p.n} className="bg-bg px-[clamp(22px,2.6vw,32px)] py-[clamp(22px,2.6vw,32px)]">
-              <div className="font-mono text-[28px] font-bold text-accent tracking-[-0.02em]">{p.n}</div>
-              <div className="text-[17px] font-bold mt-3.5 mb-2">{p.title}</div>
-              <div className="text-[13.5px] text-muted leading-[1.55]">{p.desc}</div>
-            </div>
+            <li key={p.title}>
+              <h3 className="text-xl font-bold tracking-[-0.02em]">{p.title}</h3>
+              <p className="mt-1.5 max-w-[58ch] text-[17px] leading-relaxed text-muted">{p.text}</p>
+            </li>
           ))}
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="px-[clamp(18px,4vw,40px)] py-[clamp(40px,5vw,72px)] text-center">
-        <p className="text-[15px] text-muted mb-[22px]">Have custom integration needs or system bottlenecks to discuss?</p>
-        <Link href="/contact" className="inline-flex items-center gap-2.5 bg-fg text-bg text-[15px] font-semibold px-[26px] py-3.5 rounded-[2px] hover:opacity-90 transition-opacity">
-          Start a project discussion <span className="font-mono">→</span>
-        </Link>
+        </ol>
       </section>
     </>
   );

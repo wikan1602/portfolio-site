@@ -6,11 +6,13 @@ Personal portfolio website showcasing my work as an AI/ML Engineer, built with N
 
 ## Features
 
-- **About** — background, skills, and experience summary
-- **Projects** — showcase of AI/ML and software engineering work
-- **Blog** — writing on AI, machine learning, and engineering topics
-- **Contact** — direct channels (email, GitHub, LinkedIn)
-- **Dark mode** — light/dark theme toggle
+- **Home**: an interactive pulse signal, selected case studies, recent GitHub projects
+- **Work**: case studies with a figure each, and a filterable list of open-source projects (`/portfolio?group=ai` can be linked directly)
+- **Services, About, Writing, Contact**
+- **Light and dark themes**, following the visitor's system by default
+- **Search and sharing**: canonical URLs, sitemap, robots.txt, structured data
+
+Design decisions are recorded in [DESIGN.md](DESIGN.md).
 
 ## Tech Stack
 
@@ -57,6 +59,7 @@ Day to day, run `npm run db:studio` and edit rows in the browser. A project with
 portfolio-site/
 ├── app/            # Next.js App Router pages and layouts
 ├── components/     # Reusable UI components
+├── lib/            # Data access, site details, articles, signal processing
 ├── public/         # Static assets
 ├── next.config.ts
 └── package.json
