@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta(
   "About",
-  "Wikan Priambudi studied biomedical engineering at ITB and now builds private AI, automation and data systems in Bandung.",
+  "Wikan Priambudi studied biomedical engineering at ITB and now builds secure backends, private AI and automation in Bandung.",
   "/about",
 );
 
@@ -25,9 +25,10 @@ const RECORD = [
 ];
 
 const STACK = [
+  { title: "Backend", items: "Go, Python with FastAPI, Node.js. REST APIs and PostgreSQL." },
   { title: "AI", items: "Local LLMs with Qwen, Ollama and vLLM. RAG with LangChain. Python." },
-  { title: "Automation", items: "n8n, REST APIs, Docker, Linux servers." },
-  { title: "Data", items: "SQL Server, PostgreSQL, database migration." },
+  { title: "Automation", items: "n8n, Docker, Linux servers." },
+  { title: "Data", items: "SQL Server, ETL pipelines, change data capture, database migration." },
   { title: "Software", items: "C# and .NET Core, ASP.NET Web Forms, Next.js, TypeScript." },
 ];
 
@@ -39,10 +40,10 @@ export default function AboutPage() {
       <section className="shell grid gap-x-16 pb-[clamp(64px,8vw,120px)] lg:grid-cols-12">
         <div className="flex max-w-[60ch] flex-col gap-5 font-serif text-[clamp(20px,1.7vw,24px)] leading-[1.6] lg:col-span-8 lg:col-start-5">
           <p>
-            I&apos;m Wikan Priambudi. I trained as a biomedical engineer at ITB and work as an AI and automation engineer, connecting the enterprise systems organizations already run with newer automation and AI.
+            I&apos;m Wikan Priambudi. I trained as a biomedical engineer at ITB and work as a backend and AI engineer, connecting the systems organizations already run with newer automation and AI.
           </p>
           <p>
-            I&apos;m as comfortable talking to a clinician about a problem as I am building the pipeline that solves it. My base is backend development and databases.
+            I&apos;m as comfortable talking to a clinician about a problem as I am building the pipeline that solves it. My base is backend development: APIs in Go and Python on top of PostgreSQL.
           </p>
           <p>
             I host models and workflows on the client&apos;s own servers, so sensitive data stays under their control. The point is to take the boring work off people, so they can get on with the rest.

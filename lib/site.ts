@@ -1,9 +1,9 @@
 export const site = {
   url: "https://wikan-ai.my.id",
   name: "Wikan Priambudi",
-  role: "AI and automation engineer",
+  role: "Backend & AI Engineer",
   description:
-    "Wikan Priambudi is a biomedical engineer in Bandung who builds AI, data pipelines and automation for data that has to stay in-house.",
+    "Wikan Priambudi is a biomedical engineer in Bandung who builds secure backends, AI and automation for data that has to stay in-house.",
   github: "https://github.com/wikan1602",
   linkedin: "https://linkedin.com/in/wikan-priambudi",
 };

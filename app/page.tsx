@@ -30,7 +30,7 @@ export default async function Home() {
           </h1>
           <div className="mt-[clamp(24px,3.5vh,40px)] flex flex-wrap items-end justify-between gap-x-16 gap-y-7">
             <p className="max-w-[54ch] text-[clamp(17px,1.4vw,20px)] leading-relaxed text-on-field-muted">
-              I&apos;m Wikan, a biomedical engineer in Bandung. I build data pipelines, workflow automation and language models that run on your own servers.
+              I&apos;m Wikan, a biomedical engineer in Bandung. I build backends, workflow automation and language models that run on your own servers.
             </p>
             <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
               <Link href="/contact" className="flex min-h-12 items-center bg-signal px-6 font-semibold text-ink transition-colors hover:bg-on-field">
@@ -75,7 +75,7 @@ export default async function Home() {
           </h2>
           <div className="text-[clamp(17px,1.4vw,20px)] leading-relaxed lg:col-span-7">
             <p>
-              I studied biomedical engineering at Institut Teknologi Bandung, then moved into AI and automation. I can talk a problem through with a clinician and then build the pipeline that solves it.
+              I studied biomedical engineering at Institut Teknologi Bandung, then moved into backend and AI engineering. I can talk a problem through with a clinician and then build the pipeline that solves it.
             </p>
             <p className="mt-5 text-muted">
               That background led to a first place at the West Java Health Tech Innovation Competition 2025 and a paper presented at ISPACS 2025.
