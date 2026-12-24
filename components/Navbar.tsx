@@ -1,92 +1,84 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useTheme } from "next-themes";
-
-function ThemeToggle({ className = "" }: { className?: string }) {
-  const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  const isDark = resolvedTheme === "dark";
-
-  return (
-    <button
-      type="button"
-      onClick={() => setTheme(isDark ? "light" : "dark")}
-      aria-label="Toggle theme"
-      className={`border border-border rounded-[2px] flex items-center justify-center text-muted hover:text-fg hover:border-border-strong transition-colors ${className}`}
-    >
-      {!mounted ? "" : isDark ? "☀" : "☾"}
-    </button>
-  );
-}
-
-const NAV = [
-  { href: "/portfolio", label: "Work" },
-  { href: "/services", label: "Services" },
-  { href: "/about", label: "About" },
-];
+import { usePathname } from "next/navigation";
+import { NAV, site } from "@/lib/site";
+import Logo from "./Logo";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
+  const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setIsOpen(false);
+      menuButton.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen]);
 
   return (
-    <header className="sticky top-0 z-60 bg-bg/85 backdrop-blur-md border-b border-border">
-      <div className="flex items-center justify-between h-16 px-[clamp(18px,4vw,40px)]">
-        {/* Logo */}
-        <Link href="/" className="flex items-baseline gap-[9px] py-3 text-fg">
-          <span className="font-mono font-bold text-[15px] tracking-[-0.02em]">wikan</span>
-          <span className="font-mono font-medium text-[15px] text-accent">/ai</span>
+    <header className="on-field sticky top-0 z-50 border-b border-field-line bg-field text-on-field">
+      <div className="shell flex h-16 items-center justify-between gap-6">
+        <Link href="/" onClick={() => setIsOpen(false)} className="flex min-h-11 items-center gap-3 font-semibold tracking-tight">
+          <Logo className="h-6 w-auto" />
+          {site.name}
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-[clamp(14px,2.4vw,30px)]">
-          {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="font-mono text-[12.5px] tracking-[0.02em] text-muted hover:text-fg transition-colors">
-              {n.label}
-            </Link>
-          ))}
-          <ThemeToggle className="w-8 h-8 text-sm" />
-          <Link href="/contact" className="font-mono text-[12.5px] font-medium bg-accent text-accent-ink px-3.5 py-2 rounded-[2px] tracking-[0.01em] hover:opacity-90 transition-opacity">
-            Start a project&nbsp;↗
-          </Link>
-        </nav>
-
-        {/* Mobile controls */}
-        <div className="flex md:hidden items-center gap-2">
-          <ThemeToggle className="w-11 h-11 text-[15px]" />
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Menu"
-            className="w-11 h-11 border border-border rounded-[2px] flex items-center justify-center text-fg font-mono text-base"
+        <div className="flex items-center gap-1">
+          <nav aria-label="Main" className="hidden items-center md:flex">
+            {NAV.map((n) => (
+              <Link
+                key={n.href}
+                href={n.href}
+                aria-current={isCurrent(n.href) ? "page" : undefined}
+                className="flex min-h-11 items-center px-3.5 text-[15px] text-on-field-muted underline-offset-8 transition-colors hover:text-on-field aria-[current=page]:text-on-field aria-[current=page]:underline aria-[current=page]:decoration-signal aria-[current=page]:decoration-2"
+              >
+                {n.label}
+              </Link>
+            ))}
+          </nav>
+          <ThemeToggle />
+          <Link
+            href="/contact"
+            className="ml-2 hidden min-h-11 items-center border border-field-line px-5 text-[15px] font-semibold transition-colors hover:border-on-field md:flex"
           >
-            {isOpen ? "✕" : "≡"}
+            Contact
+          </Link>
+          <button
+            ref={menuButton}
+            type="button"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+            className="-mr-3 flex min-h-11 items-center px-3 font-semibold md:hidden"
+          >
+            {isOpen ? "Close" : "Menu"}
           </button>
         </div>
       </div>
 
-      {/* Mobile menu */}
       {isOpen && (
-        <div className="md:hidden border-t border-border px-[clamp(18px,4vw,40px)] pt-2 pb-[18px] flex flex-col">
-          {NAV.map((n) => (
+        <nav id="mobile-menu" aria-label="Main" className="shell border-t border-field-line pb-6 pt-2 md:hidden">
+          {[...NAV, { href: "/contact", label: "Contact" }].map((n) => (
             <Link
               key={n.href}
               href={n.href}
               onClick={() => setIsOpen(false)}
-              className="py-3 border-b border-border font-mono text-sm text-fg"
+              aria-current={isCurrent(n.href) ? "page" : undefined}
+              className="block py-2.5 text-2xl font-semibold tracking-tight aria-[current=page]:text-signal"
             >
               {n.label}
             </Link>
           ))}
-          <Link
-            href="/contact"
-            onClick={() => setIsOpen(false)}
-            className="mt-3 text-center font-mono text-sm bg-accent text-accent-ink py-3 rounded-[2px]"
-          >
-            Start a project ↗
-          </Link>
-        </div>
+        </nav>
       )}
     </header>
   );

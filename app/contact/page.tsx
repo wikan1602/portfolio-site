@@ -1,44 +1,48 @@
-import type { Metadata } from "next";
 import EmailReveal from "@/components/EmailReveal";
+import { pageMeta, site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact | Wikan",
-  description: "Get in touch about automation and applied AI work.",
-};
+export const metadata = pageMeta(
+  "Contact",
+  "Email Wikan Priambudi about an automation, data or private AI project. Replies within 24 hours.",
+  "/contact",
+);
+
+const HELPFUL = [
+  "What the process looks like today, and who does it",
+  "Which systems and databases are involved",
+  "Roughly how much data or how many requests",
+  "Anything that must stay on your own servers",
+];
 
 export default function ContactPage() {
   return (
-    <section className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] border-b border-border">
-      {/* Left: intro + contact channels */}
-      <div className="border-r border-border px-[clamp(18px,4vw,40px)] py-[clamp(40px,5vw,72px)]">
-        <div className="font-mono text-[11.5px] tracking-[0.14em] uppercase text-accent mb-4">IDX.05 / Contact</div>
-        <h1 className="text-[clamp(32px,4.6vw,58px)] font-extrabold tracking-[-0.035em] m-0 mb-[22px] leading-[0.98]">Let&apos;s collaborate.</h1>
-        <p className="max-w-[44ch] text-[15.5px] text-muted leading-[1.6] m-0 mb-[34px]">
-          Have a business process you want to automate, or need secure AI integration? Send me a note.
-        </p>
-
-        <div className="flex flex-col gap-px bg-border border border-border">
-          <a href="https://github.com/wikan1602" target="_blank" rel="noopener noreferrer" className="bg-bg px-[18px] py-4 flex justify-between items-center font-mono text-[13px] text-fg hover:bg-surface transition-colors">
-            <span className="text-subtle">GITHUB</span><span>@wikan1602 ↗</span>
-          </a>
-          <a href="https://linkedin.com/in/wikan-priambudi" target="_blank" rel="noopener noreferrer" className="bg-bg px-[18px] py-4 flex justify-between items-center font-mono text-[13px] text-fg hover:bg-surface transition-colors">
-            <span className="text-subtle">LINKEDIN</span><span>wikan-priambudi ↗</span>
-          </a>
-          <div className="bg-bg px-[18px] py-4 flex justify-between items-center font-mono text-[13px]">
-            <span className="text-subtle">RESPONSE</span><span className="text-fg">&lt; 24 hours</span>
-          </div>
+    <>
+      <section className="on-field bg-field text-on-field">
+        <div className="shell pb-[clamp(56px,7vw,104px)] pt-[clamp(48px,7vw,104px)]">
+          <h1 className="max-w-[16ch] text-[clamp(38px,6vw,80px)] font-bold leading-none tracking-[-0.04em]">
+            Tell me what’s slowing your team down.
+          </h1>
+          <p className="mb-10 mt-7 max-w-[54ch] text-[clamp(17px,1.4vw,20px)] leading-relaxed text-on-field-muted">
+            Email is best. I read every message and reply within 24 hours.
+          </p>
+          <EmailReveal className="break-all text-[clamp(21px,3.4vw,46px)] font-bold tracking-[-0.03em]" />
         </div>
-      </div>
-
-      {/* Right: direct email */}
-      <div className="bg-surface px-[clamp(18px,4vw,40px)] py-[clamp(40px,5vw,72px)] flex flex-col">
-        <div className="font-mono text-[11px] tracking-[0.06em] uppercase text-subtle mb-3">Email</div>
-        <EmailReveal className="text-[clamp(17px,2.4vw,25px)] font-semibold tracking-[-0.02em] text-fg break-all hover:text-accent transition-colors" />
-        <p className="max-w-[42ch] text-[14px] text-muted leading-[1.6] mt-5 mb-0">
-          Tell me about your current system constraints or bottlenecks: your stack, the scale you&apos;re working at, and what&apos;s slowing you down. I read every message.
-        </p>
-        <div className="font-mono text-[10.5px] text-subtle mt-8">// No forms, no tracking. Just email.</div>
-      </div>
-    </section>
+      </section>
+      <section className="shell grid gap-x-16 gap-y-12 py-[clamp(56px,7vw,104px)] lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <h2 className="mb-5 text-2xl font-bold tracking-[-0.025em]">Useful to mention</h2>
+          <ul className="border-b border-line">
+            {HELPFUL.map((h) => <li key={h} className="border-t border-line py-4 text-lg">{h}</li>)}
+          </ul>
+        </div>
+        <div className="lg:col-span-5">
+          <h2 className="mb-4 text-2xl font-bold tracking-[-0.025em]">Elsewhere</h2>
+          <ul className="text-lg">
+            <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-11 items-center">LinkedIn: wikan-priambudi</a></li>
+            <li><a href={site.github} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-11 items-center">GitHub: wikan1602</a></li>
+          </ul>
+        </div>
+      </section>
+    </>
   );
 }

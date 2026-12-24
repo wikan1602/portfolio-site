@@ -3,70 +3,168 @@
 /* next-themes toggles the `dark` class on <html>; light is the :root default. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Warm editorial palette (from the redesign). Light = default. */
+/* Surgical green and signal orange. See DESIGN.md for the reasoning. */
 :root {
-  --bg: #F6F4EE;
-  --surface: #FBFAF5;
-  --surface-2: #EDEAE1;
-  --border: #DEDACE;
-  --border-strong: #C6C0B1;
-  --fg: #17150F;
-  --fg-muted: #55524A;
-  --fg-subtle: #726E64; /* 4.6:1 on --bg: AA for the small mono labels */
-  --accent: #C43C10;
-  --accent-ink: #FBFAF5;
-  --live: #1B7A43; /* 4.9:1 on --bg */
+  --bg: #f0f4f1;
+  --surface: #e3eae5;
+  --line: #c3cfc8;
+  --fg: #10231f;
+  --muted: #4a5d56;
+  --accent: #b8380e;
+  --field: #0e4a43;
+  --field-line: #2f6a61;
 }
 
 .dark {
-  --bg: #0C0C0D;
-  --surface: #141416;
-  --surface-2: #1C1C1F;
-  --border: #282829;
-  --border-strong: #3A3A3D;
-  --fg: #F4F1EA;
-  --fg-muted: #A7A49B;
-  --fg-subtle: #85827A; /* 4.8:1 on --surface */
-  --accent: #F0531C;
-  --accent-ink: #0C0C0D;
-  --live: #4BC47E;
+  --bg: #0a1614;
+  --surface: #122320;
+  --line: #29403a;
+  --fg: #e8efea;
+  --muted: #9bb0a8;
+  --accent: #ff9466;
+  --field: #0c3a35;
+  --field-line: #28564f;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
+  --color-line: var(--line);
   --color-fg: var(--fg);
-  --color-muted: var(--fg-muted);
-  --color-subtle: var(--fg-subtle);
+  --color-muted: var(--muted);
   --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-live: var(--live);
-  --font-sans: var(--ff-sans);
-  --font-mono: var(--ff-mono);
-  --font-serif: var(--ff-serif);
+  /* The field is the green band; its text colors are the same in both themes. */
+  --color-field: var(--field);
+  --color-field-line: var(--field-line);
+  --color-on-field: #f0f4f1;
+  --color-on-field-muted: #b4cfc8;
+  --color-signal: #ff9466;
+  --color-ink: #10231f;
+  --font-sans: var(--ff-sans), system-ui, sans-serif;
+  --font-serif: var(--ff-serif), Georgia, serif;
 }
 
 body {
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--ff-sans), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: #ff9466;
+  color: #10231f;
 }
 
-@keyframes wp-rise {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: none; }
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
-@keyframes wp-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
+
+.on-field :focus-visible {
+  outline-color: #ff9466;
 }
-.wp-rise { animation: wp-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.wp-pulse { animation: wp-pulse 2s ease-in-out infinite; }
+
+@utility shell {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4.5vw, 64px);
+}
+
+@utility link {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 0.15s;
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Hero signal: --split is where the filter sits. Left of it raw, right of it clean. */
+@property --split {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 40%;
+}
+
+.scrubber {
+  --split: 40%;
+}
+
+/* One pass on load, so the filter is seen working before anyone touches it. */
+@media (prefers-reduced-motion: no-preference) {
+  .scrubber[data-intro] {
+    animation: sweep 1.8s cubic-bezier(0.65, 0, 0.2, 1) 0.25s backwards;
+  }
+}
+
+@keyframes sweep {
+  from {
+    --split: 97%;
+  }
+}
+
+.scrubber-raw {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+
+.scrubber-clean {
+  clip-path: inset(0 0 0 var(--split));
+}
+
+.scrubber-handle {
+  left: var(--split);
+}
+
+.scrubber input {
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  outline: none;
+}
+
+.scrubber input::-webkit-slider-thumb {
+  appearance: none;
+  width: 44px;
+  height: 100%;
+  background: transparent;
+}
+
+.scrubber input::-webkit-slider-runnable-track {
+  height: 100%;
+}
+
+.scrubber input::-moz-range-thumb {
+  width: 44px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+}
+
+.scrubber input:focus-visible + .scrubber-handle .scrubber-grip {
+  outline: 3px solid #f0f4f1;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

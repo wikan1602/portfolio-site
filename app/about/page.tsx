@@ -1,83 +1,80 @@
-const CREDIBILITY = [
-  { n: "01", title: "1st Place", note: "West Java Health Tech Innovation Competition 2025" },
-  { n: "02", title: "Published Research", note: "Presented at the ISPACS 2025 international symposium" },
-  { n: "03", title: "Biomedical Eng.", note: "Institut Teknologi Bandung (ITB)" },
+import Link from "next/link";
+import PageHeader from "@/components/PageHeader";
+import { pageMeta } from "@/lib/site";
+
+export const metadata = pageMeta(
+  "About",
+  "Wikan Priambudi studied biomedical engineering at ITB and now builds private AI, automation and data systems in Bandung.",
+  "/about",
+);
+
+const RECORD = [
+  {
+    title: "1st place, West Java Health Tech Innovation Competition 2025",
+    text: "Led the machine learning for a tool that screens for pulmonary arterial hypertension with a pulse sensor.",
+    href: "/portfolio/pah-detection-bi-lstm",
+    link: "Read the PAH case study",
+  },
+  {
+    title: "Research presented at ISPACS 2025",
+    text: "A comparison of four models that predict type 2 diabetes from vascular stiffness.",
+    href: "/portfolio/diabetes-prediction-hemodynamic",
+    link: "Read the diabetes case study",
+  },
+  { title: "Biomedical Engineering, Institut Teknologi Bandung", text: "The training behind the clinical work above." },
 ];
 
 const STACK = [
-  {
-    title: "Automation & AI Ecosystem",
-    accent: true,
-    items: [
-      "n8n (Workflow Automation)",
-      "Local LLM deployment (Qwen / Ollama)",
-      "RAG (Retrieval-Augmented Generation)",
-      "LangChain & Python scripting",
-    ],
-  },
-  {
-    title: "Core Backend & Data",
-    accent: false,
-    items: [
-      "C# / .NET Core / ASP.NET Web Forms",
-      "SQL Server & database migration",
-      "Next.js / TypeScript (Frontend)",
-      "Docker containers & Linux VPS",
-    ],
-  },
+  { title: "AI", items: "Local LLMs with Qwen, Ollama and vLLM. RAG with LangChain. Python." },
+  { title: "Automation", items: "n8n, REST APIs, Docker, Linux servers." },
+  { title: "Data", items: "SQL Server, PostgreSQL, database migration." },
+  { title: "Software", items: "C# and .NET Core, ASP.NET Web Forms, Next.js, TypeScript." },
 ];
 
 export default function AboutPage() {
   return (
     <>
-      {/* Header / Bio */}
-      <section className="border-b border-border px-[clamp(18px,4vw,40px)] pt-[clamp(40px,6vw,80px)] pb-[clamp(32px,4vw,52px)]">
-        <div className="font-mono text-[11.5px] tracking-[0.14em] uppercase text-accent mb-4">IDX.03 / About</div>
-        <h1 className="text-[clamp(34px,5.4vw,66px)] font-extrabold tracking-[-0.035em] m-0 mb-[26px] leading-[0.98]">Wikan Priambudi.</h1>
-        <p className="max-w-[62ch] text-[clamp(16px,1.4vw,20px)] leading-[1.55] text-fg mb-4">
-          A <span className="text-accent font-semibold">Biomedical Engineer (ITB)</span> turned <span className="text-accent font-semibold">AI &amp; Automation Engineer</span>. I bridge traditional enterprise systems with modern automation and AI, and I&apos;m equally comfortable talking to a clinician about the problem and building the production pipeline that solves it.
-        </p>
-        <p className="max-w-[62ch] text-[14.5px] leading-[1.65] text-muted m-0">
-          With a strong foundation in backend development and database management, I help businesses build efficient workflow automation and integrate self-hosted LLMs, keeping sensitive data private and fully under the company&apos;s own control.
-        </p>
+      <PageHeader title="A biomedical engineer who builds software." />
+
+      <section className="shell grid gap-x-16 pb-[clamp(64px,8vw,120px)] lg:grid-cols-12">
+        <div className="flex max-w-[60ch] flex-col gap-5 font-serif text-[clamp(20px,1.7vw,24px)] leading-[1.6] lg:col-span-8 lg:col-start-5">
+          <p>
+            I&apos;m Wikan Priambudi. I trained as a biomedical engineer at ITB and work as an AI and automation engineer, connecting the enterprise systems organizations already run with newer automation and AI.
+          </p>
+          <p>
+            I&apos;m as comfortable talking to a clinician about a problem as I am building the pipeline that solves it. My base is backend development and databases.
+          </p>
+          <p>
+            I host models and workflows on the client&apos;s own servers, so sensitive data stays under their control. The point is to take the boring work off people, so they can get on with the rest.
+          </p>
+        </div>
       </section>
 
-      {/* Credibility */}
-      <section className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] border-b border-border">
-        {CREDIBILITY.map((c, i) => (
-          <div key={c.n} className={`px-[clamp(18px,3vw,28px)] py-[clamp(24px,3vw,36px)] ${i < CREDIBILITY.length - 1 ? "border-r border-border" : ""}`}>
-            <div className="font-mono text-[11px] text-subtle">{c.n}</div>
-            <div className="text-[19px] font-extrabold mt-3 mb-1.5 tracking-[-0.01em]">{c.title}</div>
-            <div className="text-[13px] text-muted leading-[1.5]">{c.note}</div>
-          </div>
-        ))}
+      <section className="bg-surface py-[clamp(56px,7vw,104px)]">
+        <div className="shell grid gap-x-16 gap-y-9 lg:grid-cols-12">
+          <h2 className="text-[clamp(28px,3.4vw,48px)] font-bold tracking-[-0.035em] lg:col-span-4">Record</h2>
+          <ul className="border-b border-line lg:col-span-8">
+            {RECORD.map((r) => (
+              <li key={r.title} className="border-t border-line py-6">
+                <h3 className="text-[clamp(20px,1.8vw,25px)] font-bold leading-snug tracking-[-0.02em]">{r.title}</h3>
+                <p className="mt-2 max-w-[60ch] text-[17px] leading-relaxed text-muted">{r.text}</p>
+                {r.href && <Link href={r.href} className="link mt-1 inline-flex min-h-11 items-center font-semibold">{r.link}</Link>}
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
-      {/* Philosophy */}
-      <section className="border-b border-border bg-surface px-[clamp(18px,4vw,40px)] py-[clamp(40px,5vw,72px)]">
-        <div className="font-mono text-[11px] tracking-[0.14em] uppercase text-subtle mb-5">Solution philosophy</div>
-        <p className="font-serif italic text-[clamp(24px,3.4vw,42px)] leading-[1.3] tracking-[-0.01em] max-w-[22ch] m-0">
-          Automation isn&apos;t about replacing people. It&apos;s about eliminating the boring work so your team can move the needle.
-        </p>
-      </section>
-
-      {/* Stack */}
-      <section className="px-[clamp(18px,4vw,40px)] py-[clamp(36px,4vw,60px)]">
-        <div className="font-mono text-[11.5px] tracking-[0.14em] uppercase text-subtle mb-7">Technical stack &amp; tools</div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-px bg-border border border-border">
-          {STACK.map((col) => (
-            <div key={col.title} className="bg-bg px-[clamp(22px,2.6vw,32px)] py-[clamp(22px,2.6vw,32px)]">
-              <div className={`font-mono text-[13px] font-semibold mb-4 ${col.accent ? "text-accent" : "text-fg"}`}>{col.title}</div>
-              <ul className="list-none p-0 m-0 flex flex-col gap-3 font-mono text-[12.5px] text-muted">
-                {col.items.map((it) => (
-                  <li key={it} className="flex gap-2.5">
-                    <span className={col.accent ? "text-accent" : "text-subtle"}>◆</span>{it}
-                  </li>
-                ))}
-              </ul>
+      <section className="shell grid gap-x-16 gap-y-9 py-[clamp(56px,7vw,112px)] lg:grid-cols-12">
+        <h2 className="text-[clamp(28px,3.4vw,48px)] font-bold tracking-[-0.035em] lg:col-span-4">What I work with</h2>
+        <dl className="grid gap-x-12 gap-y-8 sm:grid-cols-2 lg:col-span-8">
+          {STACK.map((s) => (
+            <div key={s.title}>
+              <dt className="text-xl font-bold tracking-[-0.02em]">{s.title}</dt>
+              <dd className="m-0 mt-1.5 text-[17px] leading-relaxed text-muted">{s.items}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </section>
     </>
   );
